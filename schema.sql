@@ -8,5 +8,5 @@ CREATE TABLE ratings (
     id INTEGER PRIMARY KEY,
     content TEXT,
     rating INTEGER,
-    user_id INTEGER REFERENCES users,
+    user_id INTEGER REFERENCES users
 );
