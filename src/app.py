@@ -77,4 +77,8 @@ def add_rating():
 @app.route("/")
 def index():
     ratings = rating_forum.get_ratings()
-    return render_template("index.html", ratings = ratings)
+    has_review = False
+    if "user_id" in session:
+        if rating_forum.get_rating_by_user(session["user_id"]):
+            has_review = True
+    return render_template("index.html", ratings = ratings, has_review = has_review)

@@ -21,3 +21,9 @@ def add_rating(content, rating, user_id):
         return 0
     return 1
 
+def get_rating_by_user(user_id):
+    sql = """ SELECT r.rating, r.content, r.user_id, u.username
+    FROM ratings r, users u
+    where u.id = r.user_id AND u.id = (?)
+    """
+    return db.query(sql, [user_id])
