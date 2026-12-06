@@ -6,6 +6,7 @@ dist/
 wheels/
 *.egg-info
 .vscode/
+
 # Virtual environments
 .venv
 uv.lock
@@ -13,3 +14,5 @@ uv.lock
 
 #database
 database.db
+
+secret_key.py
