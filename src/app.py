@@ -74,11 +74,26 @@ def add_rating():
             flash("Something went wrong with uploading the review")
         return redirect("/")
 
+
+@app.route("/edit_rating", methods=["POST"])
+def edit_rating():
+    if request.method == "POST":
+        content = request.form["content"]
+        user_id = session["user_id"]
+        rating = request.form["rating"]
+        rating_forum.remove_rating_by_user(user_id)
+        if not rating_forum.add_rating(content, rating, user_id):
+            flash("Something went wrong with uploading the review")
+        return redirect("/")
+
 @app.route("/")
 def index():
     ratings = rating_forum.get_ratings()
     has_review = False
+    rating = None
     if "user_id" in session:
         if rating_forum.get_rating_by_user(session["user_id"]):
             has_review = True
-    return render_template("index.html", ratings = ratings, has_review = has_review)
+            rating = rating_forum.get_rating_by_user(session["user_id"])[0]
+            print(rating["content"],(rating["rating"]))
+    return render_template("index.html", ratings = ratings, has_review = has_review, old_rating = rating)

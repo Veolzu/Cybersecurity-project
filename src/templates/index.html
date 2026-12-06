@@ -10,8 +10,21 @@
     </p>
 {% else %}
     {% if has_review %}
-        <p>Edit your review <a href="/">here</a></p>
-    {% else %}
+        <h2>Edit your rating:</h2>
+
+        <form action="/edit_rating" method="post">
+            <p>
+                <label for="rating">Rating</label>:<br />
+                <input type="text" name="rating" id = "rating" value = "{{ old_rating.rating }}"  maxlength="2" required/>
+            </p>
+            <p>
+                <label for="content">Content</label>:<br />
+                <textarea name="content" rows="5" cols="40" maxlength="5000" required>{{ old_rating.content }}</textarea>
+            </p>
+            <input type ="hidden" name ="user_id" value = "{{old_rating.user_id}}"/>
+            <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+            <input type="submit" value="Submit" />
+        </form>        {% else %}
         <h2>Upload your rating:</h2>
 
         <form action="/add_rating" method="post">

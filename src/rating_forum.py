@@ -27,3 +27,13 @@ def get_rating_by_user(user_id):
     where u.id = r.user_id AND u.id = (?)
     """
     return db.query(sql, [user_id])
+
+def remove_rating_by_user(user_id):
+    sql = """ DELETE FROM ratings
+    where user_id = (?)
+    """
+    try:
+        db.execute(sql, [user_id])
+    except sqlite3.IntegrityError:
+        return 0
+    return 1
