@@ -8,7 +8,28 @@
     <p>
         if you want to upload a rating, please <a href="/register">register</a> or <a href="/login">login</a> first.
     </p>
+{% else %}
+    {% if has_review %}
+        <p>Edit your review <a href="/">here</a></p>
+    {% else %}
+        <h2>Upload your rating:</h2>
+
+        <form action="/add_rating" method="post">
+            <p>
+                <label for="rating">Rating</label>:<br />
+                <input type="text" name="rating" id = "rating" maxlength="2" required/>
+            </p>
+            <p>
+                <label for="content">Content</label>:<br />
+                <textarea name="content" rows="5" cols="40" maxlength="5000" required></textarea>
+            </p>
+            <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+            <input type="submit" value="Submit" />
+        </form>    
     {% endif %}
+
+{% endif %}
+
 
 {% block body %}
 
