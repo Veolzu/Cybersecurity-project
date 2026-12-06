@@ -1,14 +1,69 @@
+from flask import flash, redirect, render_template, request, session, Flask
+import secrets
 
-from flask import flash, redirect, render_template, request
-
-from config import app
 
 import rating_forum
+import users
+import secret_key
 
+app = Flask(__name__)
+app.secret_key = secret_key.SECRET_KEY
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "GET":
+        if "user_id" in session:
+            return redirect("/")
+        return render_template("login.html", filled={})
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+        password = request.form["password"]
+        user_id = users.check_login(username, password)
+        if user_id:
+            session["user_id"] = user_id
+            session["csrf_token"] = secrets.token_hex(16)
+            session["username"] = username
+            flash("login successful!")
+            return redirect("/")
+        filled = {"username": username}
+        flash("Error: Incorrect username or password")
+        return render_template("login.html", filled=filled)
+
+@app.route("/logout")
+def logout():
+    del session["user_id"]
+    del session["csrf_token"]
+    del session["username"]
+    return redirect("/")
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "GET":
+        return render_template("register.html", filled={})
+
+    if request.method == "POST":
+        username = request.form["username"]
+        password1 = request.form["password1"]
+        password2 = request.form["password2"]
+        filled = {"username": username}
+        if password1 != password2:
+            flash("Error: The passwords are not the same")
+            return render_template("register.html", filled=filled)
+        if password1 == "" and password2 == "":
+            flash("Error: Password field can't be empty")
+            return render_template("register.html", filled=filled)
+        if username == "":
+            flash("Error: username field can't be empty")
+            return render_template("register.html", filled=filled)
+        success = users.create_user(username, password1)
+        if success:
+            flash("Registration was succesful, you can now log in")
+            return redirect("/login")
+        flash("Error: username is already taken")
+    return redirect("/")
 @app.route("/")
-
 def index():
     ratings = rating_forum.get_ratings()
     return render_template("index.html", ratings = ratings)
-
-

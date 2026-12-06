@@ -4,6 +4,11 @@
       <title>The correct opinion</title>
   </head>
 
+{% if not session.user_id %}
+    <p>
+        if you want to upload a rating, please <a href="/register">register</a> or <a href="/login">login</a> first.
+    </p>
+    {% endif %}
 
 {% block body %}
 
