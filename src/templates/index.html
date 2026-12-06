@@ -1,4 +1,10 @@
-{% block title %} The TRUE GTA IV REVIEW SITE {% endblock %}
+<!DOCTYPE html>
+<html>
+  <head>
+      <title>The correct opinion</title>
+  </head>
+
+
 {% block body %}
 
 {% with messages = get_flashed_messages() %}
@@ -9,6 +15,14 @@
     {% endif %}
 {% endwith %}
 
-<h3>good stuff</h3>
 
 {% endblock %}
+
+<h2>Ratings</h2>
+{% if ratings %}
+    {% for rating in ratings %}
+        <h3> {{rating[0]}}/10, reviewer: {{rating[3]}} </h3>
+        <p> {{rating[1]}} </p>
+    {% endfor %}
+{% endif %}
+</html>
