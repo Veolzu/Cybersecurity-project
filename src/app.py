@@ -109,12 +109,13 @@ def edit_rating():
 
 @app.route("/<user_id>/delete", methods=["POST"])
 def remove_rating(user_id):
-    require_login()
-    try:
-        rating_forum.remove_rating_by_user(user_id)
-    except KeyError:
-        flash(f"No reference with key '{user_id}'")
-    return redirect("/")
+    if request.method == "POST":
+        require_login()
+        try:
+            rating_forum.remove_rating_by_user(user_id)
+        except KeyError:
+            flash(f"No reference with key '{user_id}'")
+        return redirect("/")
 
 
 @app.route("/")
