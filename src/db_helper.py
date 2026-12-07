@@ -1,9 +1,8 @@
 import sqlite3
-
-# 1. Creates 'database.db' automatically if it does not exist
+import os
 
 def setup_db():
-    
+    os.remove("database.db")
     conn = sqlite3.connect("database.db")
 
     # 2. Read your schema.sql file and run all the SQL commands inside it
