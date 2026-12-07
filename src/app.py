@@ -104,9 +104,11 @@ def index():
     ratings = rating_forum.get_ratings()
     has_review = False
     rating = None
+    username = None
     if "user_id" in session:
         if rating_forum.get_rating_by_user(session["user_id"]):
             has_review = True
             rating = rating_forum.get_rating_by_user(session["user_id"])[0]
             print(rating["content"],(rating["rating"]))
-    return render_template("index.html", ratings = ratings, has_review = has_review, old_rating = rating)
+        username = session["username"]
+    return render_template("index.html", ratings = ratings, has_review = has_review, old_rating = rating, username=username)
