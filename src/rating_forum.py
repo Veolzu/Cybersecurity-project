@@ -38,7 +38,22 @@ def remove_rating_by_user(user_id):
         return 0
     return 1
 
+def unsafe_search(keyword):
+    sql = f""" SELECT r.rating, r.content, r.user_id, u.username
+    FROM ratings r, users u
+    where u.id = r.user_id AND r.content LIKE '%{keyword}%'
+    """
+    ratings = []
+    for query in db.query(sql):
+        new_rating = [query[0], query[1], query[2], query[3]]
+        ratings.append(new_rating)
+    return ratings
+
+#unsafe query example: ' and 1=0 UNION SELECT u.id, u.username, u.password_hash, r.id FROM users u, ratings r--
+
 def get_ratings_by_search(keyword):
+    #return unsafe_search(keyword)
+
     sql = """ SELECT r.rating, r.content, r.user_id, u.username
     FROM ratings r, users u
     where u.id = r.user_id AND r.content LIKE '%' || ? || '%'
