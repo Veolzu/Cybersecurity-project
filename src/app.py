@@ -111,6 +111,8 @@ def edit_rating():
 def remove_rating(user_id):
     if request.method == "POST":
         require_login()
+        #if session["user_id"] != user_id:
+            #forbidden()
         try:
             rating_forum.remove_rating_by_user(user_id)
         except KeyError:
