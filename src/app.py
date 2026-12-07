@@ -119,6 +119,22 @@ def remove_rating(user_id):
             flash(f"No reference with key '{user_id}'")
         return redirect("/")
 
+@app.route("/search", methods=["POST"])
+def search():
+    if request.method == "POST":
+        query = request.form["query"]
+        ratings = rating_forum.get_ratings_by_search(query)
+        has_review = False
+        rating = None
+        username = None
+        if "user_id" in session:
+            if rating_forum.get_rating_by_user(session["user_id"]):
+                has_review = True
+                rating = rating_forum.get_rating_by_user(session["user_id"])[0]
+                print(rating["content"],(rating["rating"]))
+            username = session["username"]
+        return render_template("index.html", ratings = ratings, has_review = has_review, old_rating = rating, username=username, query=query)
+
 
 @app.route("/")
 def index():

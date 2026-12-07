@@ -37,3 +37,15 @@ def remove_rating_by_user(user_id):
     except sqlite3.IntegrityError:
         return 0
     return 1
+
+def get_ratings_by_search(keyword):
+    sql = """ SELECT r.rating, r.content, r.user_id, u.username
+    FROM ratings r, users u
+    where u.id = r.user_id AND r.content LIKE '%' || ? || '%'
+    """
+
+    ratings = []
+    for query in db.query(sql, [keyword]):
+        new_rating = [query[0], query[1], query[2], query[3]]
+        ratings.append(new_rating)
+    return ratings

@@ -4,6 +4,19 @@
       <title>The correct opinion</title>
   </head>
 
+{% block body %}
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+{% endblock %}
+
 {% if not session.user_id %}
     <p>
         if you want to upload a rating, please <a href="/register">register</a> or <a href="/login">login</a> first.
@@ -53,19 +66,16 @@
 
 {% endif %}
 
+<form action="/search" method="post">
+    <p>
+        <label for="search query">Query</label>:<br />
+        <input type="text" name="query" id = "query" value = "{{ query }}" required/>
+    </p>
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+    <input type="submit" value="Search" />
+</form>
 
-{% block body %}
-
-{% with messages = get_flashed_messages() %}
-    {% if messages %}
-        {% for message in messages %}
-            <div class="flash">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
-{% endwith %}
-
-
-{% endblock %}
+<p> Back to the <a href = "/"> frontpage</a></p>
 
 <h2>Ratings</h2>
 {% if ratings %}
