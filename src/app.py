@@ -70,6 +70,11 @@ def add_rating():
         content = request.form["content"]
         user_id = session["user_id"]
         rating = request.form["rating"]
+
+        if rating_forum.get_rating_by_user(user_id):
+            flash("You already have uploaded an review. Please edit your existing one.")
+
+
         if not rating_forum.add_rating(content, rating, user_id):
             flash("Something went wrong with uploading the review")
         return redirect("/")
