@@ -86,6 +86,15 @@ def edit_rating():
             flash("Something went wrong with uploading the review")
         return redirect("/")
 
+@app.route("/<user_id>/delete", methods=["POST"])
+def remove_rating(user_id):
+    try:
+        rating_forum.remove_rating_by_user(user_id)
+    except KeyError:
+        flash(f"No reference with key '{user_id}'")
+    return redirect("/")
+
+
 @app.route("/")
 def index():
     ratings = rating_forum.get_ratings()
