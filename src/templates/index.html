@@ -9,6 +9,9 @@
         if you want to upload a rating, please <a href="/register">register</a> or <a href="/login">login</a> first.
     </p>
 {% else %}
+        <form action="/logout">
+            <button type="submit" id="logout">logout</button>
+        </form>
     {% if has_review %}
         <h2>Edit your rating:</h2>
 
