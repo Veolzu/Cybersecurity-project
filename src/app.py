@@ -1,4 +1,4 @@
-from flask import flash, redirect, render_template, request, session, Flask
+from flask import flash, redirect, render_template, request, session, Flask, abort
 import secrets
 
 
@@ -8,6 +8,21 @@ import secret_key
 
 app = Flask(__name__)
 app.secret_key = secret_key.SECRET_KEY
+
+def forbidden():
+    abort(403)
+
+def not_found():
+    abort(404)
+
+def require_login():
+    if "user_id" not in session:
+        forbidden()
+
+def check_csrf(req):
+    if req.form["csrf_token"] != session["csrf_token"]:
+        forbidden()
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -67,6 +82,7 @@ def register():
 @app.route("/add_rating", methods=["POST"])
 def add_rating():
     if request.method == "POST":
+        require_login()
         content = request.form["content"]
         user_id = session["user_id"]
         rating = request.form["rating"]
@@ -82,6 +98,7 @@ def add_rating():
 @app.route("/edit_rating", methods=["POST"])
 def edit_rating():
     if request.method == "POST":
+        require_login()
         content = request.form["content"]
         user_id = session["user_id"]
         rating = request.form["rating"]
@@ -92,6 +109,7 @@ def edit_rating():
 
 @app.route("/<user_id>/delete", methods=["POST"])
 def remove_rating(user_id):
+    require_login()
     try:
         rating_forum.remove_rating_by_user(user_id)
     except KeyError:
