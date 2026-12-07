@@ -72,6 +72,12 @@ def register():
         if username == "":
             flash("Error: username field can't be empty")
             return render_template("register.html", filled=filled)
+        #if username == password1:
+            flash("Error: username and password can't be the same")
+            return render_template("register.html", filled=filled)
+        #if len(password1 <= 8):
+            flash("Error: Password too short")
+            return render_template("register.html", filled=filled)
         success = users.create_user(username, password1)
         if success:
             flash("Registration was succesful, you can now log in")
