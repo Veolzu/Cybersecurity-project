@@ -89,6 +89,7 @@ def register():
 def add_rating():
     if request.method == "POST":
         require_login()
+        check_csrf(request)
         content = request.form["content"]
         user_id = session["user_id"]
         rating = request.form["rating"]
@@ -105,6 +106,7 @@ def add_rating():
 def edit_rating():
     if request.method == "POST":
         require_login()
+        #check_csrf(request)
         content = request.form["content"]
         user_id = session["user_id"]
         rating = request.form["rating"]
@@ -113,17 +115,24 @@ def edit_rating():
             flash("Something went wrong with uploading the review")
         return redirect("/")
 
-@app.route("/<user_id>/delete", methods=["POST"])
+@app.route("/<user_id>/delete", methods=["GET", "POST"])
 def remove_rating(user_id):
     if request.method == "POST":
         require_login()
-        #if session["user_id"] != user_id:
-            #forbidden()
+        if session["user_id"] != user_id:
+            forbidden()
+        check_csrf(request)
         try:
             rating_forum.remove_rating_by_user(user_id)
         except KeyError:
             flash(f"No reference with key '{user_id}'")
         return redirect("/")
+    if request.method == "GET":
+        try:
+            rating_forum.remove_rating_by_user(user_id)
+        except KeyError:
+            flash(f"No reference with key '{user_id}'")
+        return redirect("/")    
 
 @app.route("/search", methods=["POST"])
 def search():
