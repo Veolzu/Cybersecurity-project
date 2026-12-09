@@ -4,7 +4,7 @@ https://github.com/Veolzu/Cybersecurity-project
 
 ## 1. Uv method:
 
-This is the easiest and will be familiar to you, for example if you have taken Ohjelmistotuotanto course here at the University of Helsinki. First ensure that you have uv installed on your machine or install it by following [!!https://studies.cs.helsinki.fi/ohtu/uv#asennus]
+This is the easiest and will be familiar to you, for example if you have taken Ohjelmistotuotanto course here at the University of Helsinki. First ensure that you have uv installed on your machine or install it by following [the uv installation instructions](https://studies.cs.helsinki.fi/ohtu/uv#asennus).
 
 Secondly clone the project with (for example):
 
