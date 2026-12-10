@@ -146,7 +146,6 @@ def search():
             if rating_forum.get_rating_by_user(session["user_id"]):
                 has_review = True
                 rating = rating_forum.get_rating_by_user(session["user_id"])[0]
-                print(rating["content"],(rating["rating"]))
             username = session["username"]
         return render_template("index.html", ratings = ratings, has_review = has_review, old_rating = rating, username=username, query=query)
 
