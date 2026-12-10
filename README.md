@@ -91,7 +91,7 @@ To test this I opened developer tools on mozilla and pasted the following, press
 (change {x} to the user_id that you want to delete, for example http://127.0.0.1:5001/1/delete)
 
 fetch('http://127.0.0.1:5001/{x}/delete',
-{ method: 'POST'})
+{ method: 'GET'})
 .then(res => res.text())
 .then(console.log);
 
@@ -109,13 +109,13 @@ The second flaw is a fairly simple sql injection flaw in the search function of 
 to query all username, user_id and password_hash information from the database. This used in conjuction with (for example) flaws 1 or 4 could result in large damage as gaining access to user_id's lets people target the reviews they want to remove or (even worse) gaining access to the weakly hashed passwords (in flaw 4) they could endanger user security with various collision attacks. 
 
 
-To fix this flaw simply comment line 55 from rating_forum.py (return unsafe_search(keyword)). This lets the function use the safe version of the sql query (with parametrized inputs)
+To fix this flaw simply comment or remove line 55 from rating_forum.py (return unsafe_search(keyword)). This lets the function use the safe version of the sql query (with parametrized inputs)
 
 
 FLAW 3: Identification and Authentication Failures 
 https://github.com/Veolzu/Cybersecurity-project/tree/main/src/app.py#L75
 
-This flaw allows users to submit weak passwords in the registration process, resulting in weak user security. It is not entirely agreed as to what are strong passwords but in the current version of the code (without comments) the only requirement is not an empty string. Nevertheless this is not enough. The screenshots show a registration attempt with username "admin" and password "admin". This is possible in the current version but not possible in the fixed version (take the comments out)
+This flaw allows users to submit weak passwords in the registration process, resulting in weak user security. It is not entirely agreed as to what are strong passwords but in the current version of the code (without comments) the only requirement is not an empty string. Nevertheless this is clearly not enough. The screenshots show a registration attempt with username "admin" and password "admin". This is possible in the current version but not possible in the fixed version (take the comments out)
 
 To fix this: Uncomment the if statements on lines 75 and 78. These check password length and that they are not the same as the username. 
 
